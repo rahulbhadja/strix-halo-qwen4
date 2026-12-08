@@ -1,0 +1,25 @@
+[Unit]
+Description=strix-halo-qwen4 Native HIP Inference Server (Qwen4-35B-A3B + Engram + MTP)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/strix-halo-qwen4
+# Uncomment if ROCm libs are outside /opt/rocm/lib or system ldconfig:
+# Environment=HALO_ROCM_DIR=/opt/rocm/lib
+ExecStart=/path/to/strix-halo-qwen4/build/halo_server \
+  --model /path/to/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  --engram /path/to/Qwen4-35B-A3B-engram-Q8_0.gguf_file \
+  --host 127.0.0.1 \
+  --port 9933 \
+  --ctx 262144 \
+  --kv-q8 \
+  --mtp 6 \
+  --zero-copy \
+  --cache-slots 16 \
+  --cache-dir /path/to/strix-halo-qwen4/cache
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

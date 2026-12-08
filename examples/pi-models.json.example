@@ -1,0 +1,41 @@
+{
+  "providers": {
+    "halo-qwen4": {
+      "name": "Strix Halo Qwen4 HIP (local :9933)",
+      "baseUrl": "http://127.0.0.1:9933/v1",
+      "api": "openai-responses",
+      "apiKey": "local",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "promptCacheKeyMode": "disabled",
+        "supportsLongCacheRetention": false
+      },
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B (Halo HIP :9933)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh"
+          },
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

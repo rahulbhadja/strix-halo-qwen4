@@ -1,0 +1,10 @@
+build/
+cache/
+*.hsaco
+*.hckp
+*.gguf
+*.gguf_file
+*.o
+*.log
+__pycache__/
+.DS_Store
